@@ -1,0 +1,1111 @@
+/* =====================================================
+   HELP DESK JR - IDENTIDADE VISUAL GLOBAL
+   Versão 1.0
+   ===================================================== */
+
+:root {
+    /* Cores */
+    --jr-primary: #30216b;
+    --jr-primary-hover: #49358f;
+    --jr-accent: #8062dc;
+    --jr-accent-light: #f1edff;
+
+    --jr-background: #f7f7fa;
+    --jr-surface: #ffffff;
+    --jr-surface-hover: #faf9fd;
+
+    --jr-text: #292929;
+    --jr-text-secondary: #666575;
+    --jr-muted: #9292a2;
+
+    --jr-border: #e9e9ef;
+
+    --jr-success: #16865f;
+    --jr-success-bg: #e7f7ef;
+
+    --jr-warning: #b7791f;
+    --jr-warning-bg: #fff6df;
+
+    --jr-danger: #c64e5b;
+    --jr-danger-bg: #fff0f1;
+
+    --jr-info: #3977c5;
+    --jr-info-bg: #edf4ff;
+
+    /* Dimensões */
+    --jr-sidebar-expanded: 250px;
+    --jr-sidebar-collapsed: 76px;
+
+    /* Bordas */
+    --jr-radius-sm: 8px;
+    --jr-radius-md: 12px;
+    --jr-radius-lg: 16px;
+    --jr-radius-xl: 20px;
+
+    /* Espaçamentos */
+    --jr-space-1: 4px;
+    --jr-space-2: 8px;
+    --jr-space-3: 12px;
+    --jr-space-4: 16px;
+    --jr-space-5: 20px;
+    --jr-space-6: 24px;
+    --jr-space-7: 32px;
+
+    /* Sombras */
+    --jr-shadow-sm: 0 2px 8px rgba(30, 25, 60, .035);
+    --jr-shadow-md: 0 6px 20px rgba(30, 25, 60, .055);
+    --jr-shadow-lg: 0 12px 32px rgba(30, 25, 60, .10);
+
+    /* Animações */
+    --jr-transition: .22s ease;
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--jr-text);
+    background: var(--jr-background);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.jr-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.jr-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.jr-page-title {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -.4px;
+    color: var(--jr-text);
+}
+
+.jr-page-description {
+    margin-top: 7px;
+    font-size: 13px;
+    color: var(--jr-muted);
+}
+
+/* CARTÕES */
+
+.jr-card {
+    background: var(--jr-surface);
+    border: 1px solid var(--jr-border);
+    border-radius: var(--jr-radius-lg);
+    padding: 22px;
+    box-shadow: var(--jr-shadow-sm);
+    min-width: 0;
+    transition:
+        border-color var(--jr-transition),
+        box-shadow var(--jr-transition),
+        transform var(--jr-transition);
+}
+
+.jr-card:hover {
+    border-color: #ded8ee;
+    box-shadow: var(--jr-shadow-md);
+}
+
+.jr-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.jr-card-description {
+    font-size: 12px;
+    color: var(--jr-muted);
+    line-height: 1.6;
+}
+
+/* CARTÕES DE INDICADORES */
+
+.jr-stat-card {
+    background: var(--jr-surface);
+    border: 1px solid var(--jr-border);
+    border-radius: var(--jr-radius-md);
+    padding: 20px;
+    min-width: 0;
+    box-shadow: var(--jr-shadow-sm);
+    transition: var(--jr-transition);
+}
+
+.jr-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--jr-shadow-md);
+}
+
+.jr-stat-label {
+    font-size: 12px;
+    color: var(--jr-muted);
+}
+
+.jr-stat-value {
+    display: block;
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: 750;
+    color: var(--jr-text);
+}
+
+.jr-stat-description {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--jr-muted);
+}
+
+/* PAINÉIS */
+
+.jr-panel {
+    width: 100%;
+    min-width: 0;
+    background: var(--jr-surface);
+    border: 1px solid var(--jr-border);
+    border-radius: var(--jr-radius-lg);
+    box-shadow: var(--jr-shadow-sm);
+    overflow: hidden;
+}
+
+.jr-panel-header {
+    min-height: 62px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--jr-border);
+}
+
+.jr-panel-title {
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.jr-panel-body {
+    padding: 22px;
+}
+
+.jr-panel-footer {
+    padding: 16px 22px;
+    border-top: 1px solid var(--jr-border);
+}
+
+/* PAINÉIS LATERAIS */
+
+.jr-side-panel {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    background: var(--jr-surface);
+    border: 1px solid var(--jr-border);
+    border-radius: var(--jr-radius-lg);
+    box-shadow: var(--jr-shadow-sm);
+    padding: 20px;
+}
+
+.jr-side-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* GRIDS */
+
+.jr-grid {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.jr-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jr-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jr-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.jr-grid-main-side {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+}
+
+/* BOTÕES */
+
+.jr-button {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--jr-radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background var(--jr-transition),
+        color var(--jr-transition),
+        transform var(--jr-transition),
+        box-shadow var(--jr-transition);
+}
+
+.jr-button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--jr-shadow-sm);
+}
+
+.jr-button-primary {
+    color: white;
+    background: var(--jr-primary);
+}
+
+.jr-button-primary:hover {
+    background: var(--jr-primary-hover);
+}
+
+.jr-button-secondary {
+    color: var(--jr-text-secondary);
+    background: white;
+    border-color: var(--jr-border);
+}
+
+.jr-button-secondary:hover {
+    background: #f5f4f8;
+}
+
+.jr-button-danger {
+    color: var(--jr-danger);
+    background: var(--jr-danger-bg);
+}
+
+.jr-button-danger:hover {
+    background: #ffe3e6;
+}
+
+/* CAMPOS DE FORMULÁRIO */
+
+.jr-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.jr-label {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--jr-text-secondary);
+}
+
+.jr-input,
+.jr-select,
+.jr-textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 13px;
+    border: 1px solid #e4e3eb;
+    border-radius: var(--jr-radius-sm);
+    background: white;
+    color: var(--jr-text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color var(--jr-transition), box-shadow var(--jr-transition);
+}
+
+.jr-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.jr-input:focus,
+.jr-select:focus,
+.jr-textarea:focus {
+    border-color: var(--jr-accent);
+    box-shadow: 0 0 0 3px rgba(128, 98, 220, .10);
+}
+
+/* TABELAS */
+
+.jr-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.jr-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.jr-table th {
+    padding: 14px 16px;
+    background: #fafafd;
+    color: var(--jr-muted);
+    text-align: left;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.jr-table td {
+    padding: 15px 16px;
+    border-top: 1px solid #f0eff4;
+    font-size: 12px;
+}
+
+.jr-table tbody tr {
+    transition: background var(--jr-transition);
+}
+
+.jr-table tbody tr:hover {
+    background: var(--jr-surface-hover);
+}
+
+/* ETIQUETAS DE STATUS */
+
+.jr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.jr-badge-success {
+    color: var(--jr-success);
+    background: var(--jr-success-bg);
+}
+
+.jr-badge-warning {
+    color: var(--jr-warning);
+    background: var(--jr-warning-bg);
+}
+
+.jr-badge-danger {
+    color: var(--jr-danger);
+    background: var(--jr-danger-bg);
+}
+
+.jr-badge-info {
+    color: var(--jr-info);
+    background: var(--jr-info-bg);
+}
+
+.jr-badge-neutral {
+    color: var(--jr-text-secondary);
+    background: #f0eff4;
+}
+
+/* ABAS */
+
+.jr-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid var(--jr-border);
+    overflow-x: auto;
+}
+
+.jr-tab {
+    position: relative;
+    padding: 13px 4px;
+    color: var(--jr-muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: color var(--jr-transition);
+}
+
+.jr-tab:hover,
+.jr-tab.active {
+    color: var(--jr-primary);
+}
+
+.jr-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--jr-accent);
+    border-radius: 4px 4px 0 0;
+}
+
+/* ALERTAS */
+
+.jr-alert {
+    padding: 13px 16px;
+    border-radius: var(--jr-radius-sm);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.jr-alert-success {
+    color: var(--jr-success);
+    background: var(--jr-success-bg);
+}
+
+.jr-alert-warning {
+    color: var(--jr-warning);
+    background: var(--jr-warning-bg);
+}
+
+.jr-alert-danger {
+    color: var(--jr-danger);
+    background: var(--jr-danger-bg);
+}
+
+/* SEPARADORES E ESPAÇAMENTO */
+
+.jr-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--jr-border);
+    border: 0;
+    margin: 18px 0;
+}
+
+.jr-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.jr-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .jr-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jr-grid-main-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .jr-page {
+        padding: 22px 15px;
+    }
+
+    .jr-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .jr-grid-2,
+    .jr-grid-3,
+    .jr-grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .jr-panel-header,
+    .jr-panel-body {
+        padding: 16px;
+    }
+
+    .jr-side-panel {
+        max-width: 100%;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================================
+   MENU LATERAL COMPARTILHADO - HELP DESK JR
+   ===================================================== */
+
+.jr-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    background: #FAFAFA;
+    border-right: 1px solid #E5E5E5;
+    transition: width .25s ease;
+}
+
+.jr-sidebar-top {
+    height: 70px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.jr-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #292929;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.jr-brand-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #292929;
+    color: #fff;
+    font-size: 12px;
+}
+
+.jr-sidebar-toggle {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.jr-sidebar-toggle:hover {
+    background: #E8E8E8;
+}
+
+.jr-sidebar-section {
+    flex: 1;
+    padding: 25px 12px;
+}
+
+.jr-sidebar-label {
+    display: block;
+    padding: 0 11px;
+    margin-bottom: 13px;
+    color: #999;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.jr-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.jr-sidebar-link {
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 8px;
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.jr-sidebar-link:hover {
+    background: #E8E8E8;
+    color: #292929;
+}
+
+.jr-sidebar-link.active {
+    background: #EEEEEE;
+    color: #292929;
+    font-weight: 650;
+}
+
+.jr-sidebar-icon {
+    width: 20px;
+    min-width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.jr-sidebar-bottom {
+    padding: 15px 12px;
+    border-top: 1px solid #E5E5E5;
+}
+
+.jr-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.jr-user-avatar {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #E8E8E8;
+    color: #292929;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.jr-user-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.jr-user-info strong {
+    overflow: hidden;
+    color: #292929;
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.jr-user-info span {
+    color: #888;
+    font-size: 10px;
+}
+
+.jr-logout-link {
+    color: #777;
+}
+
+/* MENU RECOLHIDO */
+
+.jr-sidebar.collapsed {
+    width: 76px;
+}
+
+.jr-sidebar.collapsed .jr-brand-name,
+.jr-sidebar.collapsed .jr-sidebar-label,
+.jr-sidebar.collapsed .jr-sidebar-text,
+.jr-sidebar.collapsed .jr-user-info {
+    display: none;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-top {
+    padding: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.jr-sidebar.collapsed .jr-brand {
+    display: none;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-section {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-link {
+    justify-content: center;
+    padding: 0;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-user {
+    justify-content: center;
+    padding: 8px 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+    .jr-sidebar {
+        width: 76px;
+    }
+
+    .jr-sidebar .jr-brand-name,
+    .jr-sidebar .jr-sidebar-label,
+    .jr-sidebar .jr-sidebar-text,
+    .jr-sidebar .jr-user-info {
+        display: none;
+    }
+
+    .jr-sidebar .jr-brand {
+        display: none;
+    }
+
+    .jr-sidebar .jr-sidebar-top {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .jr-sidebar .jr-sidebar-link {
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+
+/* =====================================================
+   AJUSTE DO MENU COMPACTO
+   ===================================================== */
+
+.jr-sidebar.collapsed .jr-sidebar-top {
+    height: auto;
+    min-height: 100px;
+    padding: 12px 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.jr-sidebar.collapsed .jr-brand {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.jr-sidebar.collapsed .jr-brand-icon {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-link {
+    position: relative;
+}
+
+.jr-sidebar.collapsed .jr-sidebar-user {
+    justify-content: center;
+}
+
+
+/* =====================================================
+   AJUSTE FINO DO MENU E CABEÇALHO COMPARTILHADO
+   ===================================================== */
+
+/* Botão do menu: centralização real, independente da fonte */
+.jr-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Ícone de três linhas desenhado por CSS */
+.jr-menu-lines {
+    width: 15px;
+    height: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.jr-menu-lines span {
+    display: block;
+    width: 15px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+/* Cabeçalho padrão para todas as páginas */
+.topbar-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    margin: 0;
+    padding: 0;
+    color: #292929;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   PADRAO UNICO DE CABECALHO E MENU - TODOS OS MODULOS
+   ===================================================== */
+
+/* Barra superior */
+.topbar {
+    height: 70px !important;
+    min-height: 70px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E5E5E5 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+.topbar-left,
+.topbar-right,
+.top-actions {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Titulo Help Desk JR: mesma tipografia em Dashboard, Usuarios e Unidades */
+.topbar .brand,
+.topbar .topbar-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #292929 !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+}
+
+/* Identificacao do usuario no cabecalho */
+.topbar .user-info,
+.topbar .topbar-user {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #292929 !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-align: right !important;
+}
+
+.topbar .user-info small,
+.topbar .topbar-user small {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #888888 !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+}
+
+/* Menu lateral: mesmas dimensoes, cores e tipografia nas tres paginas */
+.jr-sidebar {
+    width: 250px !important;
+    background: #FAFAFA !important;
+    border-right: 1px solid #E5E5E5 !important;
+    color: #292929 !important;
+}
+
+.jr-sidebar.collapsed {
+    width: 76px !important;
+}
+
+.jr-sidebar-top {
+    /* Mesma altura da barra superior (70px) para as linhas se alinharem */
+    height: 70px !important;
+    min-height: 70px !important;
+    background: #FAFAFA !important;
+    border-bottom: 1px solid #E5E5E5 !important;
+}
+
+.jr-brand {
+    color: #292929 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+.jr-brand-icon {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    background: #292929 !important;
+    color: #FFFFFF !important;
+}
+
+.jr-sidebar-toggle {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    background: transparent !important;
+    color: #555555 !important;
+}
+
+.jr-menu-lines {
+    width: 15px !important;
+    height: 12px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.jr-menu-lines span {
+    width: 15px !important;
+    height: 1.5px !important;
+    margin: 0 !important;
+    background: currentColor !important;
+}
+
+.jr-sidebar-section {
+    background: #FAFAFA !important;
+}
+
+.jr-sidebar-label {
+    color: #999999 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+.jr-sidebar-link {
+    min-height: 42px !important;
+    background: transparent;
+    color: #555555 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.jr-sidebar-link:hover {
+    background: #E8E8E8 !important;
+    color: #292929 !important;
+}
+
+.jr-sidebar-link.active {
+    background: #EEEEEE !important;
+    color: #292929 !important;
+    font-weight: 650 !important;
+}
+
+.jr-sidebar-bottom {
+    background: #FAFAFA !important;
+    border-top: 1px solid #E5E5E5 !important;
+}
+
+.jr-sidebar-user {
+    min-height: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 8px !important;
+    margin: 0 0 8px !important;
+}
+
+.jr-user-avatar {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    background: #E8E8E8 !important;
+    color: #292929 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.jr-user-info {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+}
+
+.jr-user-info strong {
+    color: #292929 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+.jr-user-info span {
+    color: #888888 !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+}
+
+@media (max-width: 750px) {
+    .jr-sidebar {
+        width: 76px !important;
+    }
+}

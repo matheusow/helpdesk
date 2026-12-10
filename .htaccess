@@ -1,0 +1,54 @@
+# ------------------------------------------------------------
+# Help Desk JR - proteções do site
+# Arquivo: /home1/spgvt567/dev-helpdesk.jrpromo.com.br/.htaccess
+# ------------------------------------------------------------
+
+# 1. Não mostrar a lista de arquivos de uma pasta
+Options -Indexes
+
+# 2. Sempre usar HTTPS (o login só funciona com HTTPS)
+#    A pasta .well-known fica de fora para o certificado SSL renovar sozinho.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # 3. Pastas que não devem ser abertas pelo navegador
+    RewriteRule ^(storage|config|app/controllers|app/models|sql|docs)(/|$) - [F,L]
+
+    # Login único (OAuth): repassa o cabeçalho Authorization para o PHP
+    # e aceita os endereços sem ".php".
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^oauth/(authorize|token|userinfo)$ oauth/$1.php [L,QSA]
+</IfModule>
+
+# 4. Arquivos que não devem ser abertos pelo navegador:
+#    logs de erro, cópias de backup, bancos exportados, zips e arquivos ocultos
+<FilesMatch "(^\.ht|^\.env|^error_log$|\.(log|sql|zip|tar|gz|bak|old|orig|swp|ini|md)$|backup|_bkp|\.php~$)">
+    Require all denied
+</FilesMatch>
+
+# 5. Arquivos de apoio que só são usados por dentro do sistema
+<Files "attachments_lib.php">
+    Require all denied
+</Files>
+
+# 6. Cabeçalhos de segurança
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Defina o pacote “ea-php83” como a linguagem padrão de programação “PHP”.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
