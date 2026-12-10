@@ -111,6 +111,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Gera um novo token CSRF após autenticação.
                     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
+                    // Login iniciado por outro sistema (login único / OAuth):
+                    // volta para a autorização. Só aceita esse endereço interno.
+                    $oauthReturn = $_SESSION['oauth_return'] ?? '';
+                    unset($_SESSION['oauth_return']);
+
+                    if (is_string($oauthReturn) && str_starts_with($oauthReturn, '/oauth/authorize')) {
+                        header('Location: ' . $oauthReturn);
+                        exit;
+                    }
+
                     // Redireciona para a página inicial.
                     header('Location: /');
                     exit;

@@ -16,7 +16,13 @@ Options -Indexes
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
     # 3. Pastas que não devem ser abertas pelo navegador
-    RewriteRule ^(storage|config|app/controllers|app/models)(/|$) - [F,L]
+    RewriteRule ^(storage|config|app/controllers|app/models|sql|docs)(/|$) - [F,L]
+
+    # Login único (OAuth): repassa o cabeçalho Authorization para o PHP
+    # e aceita os endereços sem ".php".
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^oauth/(authorize|token|userinfo)$ oauth/$1.php [L,QSA]
 </IfModule>
 
 # 4. Arquivos que não devem ser abertos pelo navegador:
