@@ -1,0 +1,8 @@
+# Arquivos gerados no servidor
+storage/logs/*
+storage/uploads/*
+!storage/logs/.gitkeep
+!storage/uploads/.gitkeep
+error_log
+*.log
+.DS_Store
